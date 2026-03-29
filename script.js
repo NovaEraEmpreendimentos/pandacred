@@ -71,16 +71,7 @@ function sanitizeInput() {
 
 // ── Badge de faixa ──
 function updateRangeBadge() {
-    const val = parseFloat(loanAmountInput.value) || 0;
-    if (val > 0) {
-        const isAbove = val >= 5000;
-        rangeText.textContent = isAbove
-            ? `Tabela Acima de R$ 5.000 aplicada`
-            : `Tabela Abaixo de R$ 5.000 aplicada`;
-        rangeBadge.classList.remove('hidden');
-    } else {
-        rangeBadge.classList.add('hidden');
-    }
+    rangeBadge.classList.add('hidden');
 }
 
 // ── Cálculos ──
@@ -105,12 +96,8 @@ function updateTable() {
     const isAbove5k  = loanAmount >= 5000;
     const taxas      = isAbove5k ? taxasAcima5k : taxasAbaixo5k;
 
-    // Badge da tabela
-    if (loanAmount > 0) {
-        tableRangeBadge.textContent = isAbove5k ? '▲ Acima de R$ 5.000' : '▼ Até R$ 5.000';
-    } else {
-        tableRangeBadge.textContent = '';
-    }
+    // Badge da tabela oculto
+    tableRangeBadge.textContent = '';
 
     tableBody.innerHTML = '';
 

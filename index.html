@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Cred - Simulador de Empréstimo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-wrap">
+                <div class="logo-glow-ring">
+                    <img src="logo.jpg" alt="Panda Cred" class="logo-image">
+                </div>
+            </div>
+            <div class="header-text">
+                <h1 class="brand-name">PANDA<span>CRED</span></h1>
+                <p class="brand-tagline">Crédito Rápido &bull; Sem Burocracia &bull; Dinheiro na Mão</p>
+            </div>
+            <div class="header-contact">
+                <div class="contact-pill">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>(75) 9 9828-9598</span>
+                </div>
+                <div class="contact-pill">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Amargosa / BA</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Simulador -->
+        <section class="simulator-section">
+            <div class="simulator-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <div>
+                        <h2>Simulador de Empréstimo</h2>
+                        <p class="card-desc">Calcule agora quanto você pode receber</p>
+                    </div>
+                </div>
+
+                <div class="simulator-form">
+                    <div class="form-group">
+                        <label for="loanAmount">
+                            <i class="fas fa-dollar-sign"></i>
+                            Valor do Empréstimo (R$)
+                        </label>
+                        <div class="input-wrap">
+                            <span class="input-prefix">R$</span>
+                            <input type="number" id="loanAmount" placeholder="0,00" min="1" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="installments">
+                            <i class="fas fa-calendar-alt"></i>
+                            Número de Parcelas
+                        </label>
+                        <select id="installments">
+                            <option value="">Selecione as parcelas</option>
+                            <option value="1">1x</option>
+                            <option value="2">2x</option>
+                            <option value="3">3x</option>
+                            <option value="4">4x</option>
+                            <option value="5">5x</option>
+                            <option value="6">6x</option>
+                            <option value="7">7x</option>
+                            <option value="8">8x</option>
+                            <option value="9">9x</option>
+                            <option value="10">10x</option>
+                            <option value="11">11x</option>
+                            <option value="12">12x</option>
+                            <option value="13">13x</option>
+                            <option value="14">14x</option>
+                            <option value="15">15x</option>
+                            <option value="16">16x</option>
+                            <option value="17">17x</option>
+                            <option value="18">18x</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-generate" id="generatePrint">
+                        <i class="fas fa-file-image"></i>
+                        Gerar Print
+                    </button>
+                </div>
+
+                <div id="rangeBadge" class="range-badge hidden">
+                    <i class="fas fa-info-circle"></i>
+                    <span id="rangeText"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tabela -->
+        <section class="table-section">
+            <div class="table-card">
+                <div class="table-card-header">
+                    <div class="table-title-group">
+                        <i class="fas fa-table"></i>
+                        <h3>Tabela de Simulação Completa</h3>
+                    </div>
+                    <div id="tableRangeBadge" class="table-badge"></div>
+                </div>
+
+                <div class="table-container">
+                    <table id="simulationTable">
+                        <thead>
+                            <tr>
+                                <th>Parcelas</th>
+                                <th>Taxa (%)</th>
+                                <th>Você Recebe (R$)</th>
+                                <th>Parcela (Recebe)</th>
+                                <th>Você Passa (R$)</th>
+                                <th>Parcela (Passa)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="site-footer">
+            <div class="footer-inner">
+                <div class="footer-logo">🐼 PANDA<span>CRED</span></div>
+                <div class="footer-info">
+                    <span><i class="fab fa-whatsapp"></i> (75) 9 9828-9598</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Rua Dr. Agenor Araújo, 36 – Centro, Amargosa/BA</span>
+                    <span style="font-size:0.75rem;opacity:0.55;">Em frente ao supermercado Frigolac</span>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Modal Print -->
+    <div id="printModal" class="modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close-btn" id="closePrint">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="printContent"></div>
+            <div class="modal-actions">
+                <button class="btn-download" id="downloadPrint">
+                    <i class="fas fa-download"></i>
+                    Baixar Imagem
+                </button>
+                <button class="btn-cancel" id="closePrint2">
+                    <i class="fas fa-times"></i>
+                    Fechar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
